@@ -1,0 +1,14 @@
+    <article
+        class="bg-white rounded-xl shadow-md overflow-hidden border border-slate-100 flex flex-col transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+        <img class="aspect-4/3 object-cover" [src]="product().mainPhoto" [alt]="product().title">
+        <section class="p-5 flex-1 flex flex-col gap-2">
+            <h5 class="text-lg font-semibold">{{product().title}}</h5>
+            <p class="text-slate-600 flex-1 whitespace-pre">{{product().description}}</p>
+            <button type="button" (click)="deleteProduct()"
+                class="btn-delete self-start rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium text-white hover:bg-rose-500 transition-colors cursor-pointer">Delete</button>
+        </section>
+        <footer class="px-5 py-3 border-t border-slate-100 text-sm text-slate-500 flex justify-between items-center">
+            <span class="category">{{product().category}}</span>
+            <span class="price font-semibold">{{product().price | intlCurrency:'EUR':'en-US': 2}} </span>
+        </footer>
+    </article>

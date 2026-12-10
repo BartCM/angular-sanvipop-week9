@@ -1,0 +1,48 @@
+<form id="newProduct" class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col gap-5"
+    (ngSubmit)="addProduct()">
+    <div class="flex flex-col gap-1.5">
+        <label for="title" class="text-sm font-medium">Title</label>
+        <input type="text" name="title" id="title" placeholder="Product name" [(ngModel)]="newProduct.title"
+            class="peer rounded-lg border border-slate-300 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+        <label for="description" class="text-sm font-medium">Description</label>
+        <textarea id="description" name="description" rows="3" placeholder="Description..."
+            [(ngModel)]="newProduct.description"
+            class="peer rounded-lg border border-slate-300 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+        <label for="price" class="text-sm font-medium">Price</label>
+        <input type="number" step="0.01" name="price" id="price" placeholder="Price" [(ngModel)]="newProduct.price"
+            class="peer rounded-lg border border-slate-300 px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+        <label for="category" class="text-sm font-medium">Category</label>
+        <select id="category" name="category" [(ngModel)]="newProduct.category"
+            class="peer rounded-lg border border-slate-300 bg-transparent px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="" selected>Choose a category...</option>
+
+            @for (category of categories; track category.id) {
+            <option [value]="category.name">{{category.name}}</option>
+            }
+
+        </select>
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+        <label for="mainPhoto" class="text-sm font-medium">Main photo</label>
+        <input type="file" id="mainPhoto" name="mainPhoto" accept="image/*" required [(ngModel)]="filename" #fileImage
+            (change)="changeImage(fileImage)"
+            class="w-full text-gray-700 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
+    </div>
+    @if (imagePreview()) {
+    <img [src]="imagePreview()" alt="Product preview" id="imgPreview"
+        class="w-48 rounded-lg border border-slate-200 p-1 object-cover">
+    }
+
+    <button type="submit"
+        class="self-start rounded-lg bg-indigo-600 px-6 py-2.5 font-semibold text-white shadow-sm hover:bg-indigo-500 transition-colors cursor-pointer">Create</button>
+</form>
